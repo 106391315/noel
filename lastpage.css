@@ -1,0 +1,51 @@
+/* thankyou.html */
+h2 {
+  margin: 18px 0 6px;
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Tấm thiệp treo trên sợi dây, đung đưa nhẹ */
+.swing {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 54px auto 22px;
+  transform-origin: 50% -54px;
+  animation: drop 1s cubic-bezier(.2, 1.1, .4, 1) both, swing 5s 1s ease-in-out infinite;
+}
+.swing::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -54px;
+  width: 3px; height: 54px;
+  transform: translateX(-50%);
+  background: linear-gradient(var(--gold), #b98a1f);
+  border-radius: 2px;
+}
+.card {
+  padding: 10px;
+  background: #fff;
+  border-radius: 22px;
+  border: 4px solid var(--red);
+  box-shadow: 0 0 0 4px var(--cream), 0 14px 30px rgba(0, 0, 0, .35);
+}
+.card img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+@keyframes drop  { from { transform: translateY(-120vh) rotate(8deg); } }
+@keyframes swing { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+
+audio { display: block; width: min(100%, 360px); margin: 0 auto 8px; }
+
+.wiggle { animation: wiggle 2.6s 2s ease-in-out infinite; }
+@keyframes wiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-4deg) scale(1.04); }
+  90% { transform: rotate(4deg) scale(1.04); }
+  94% { transform: rotate(-3deg); }
+  97% { transform: rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing, .wiggle { animation: none; }
+}

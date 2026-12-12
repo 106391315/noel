@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123d2d" />
+  <title>Chọn món ăn 🍽️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+
+<body>
+  <ul class="lights" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+  <main data-step="food" data-next="dessert.html">
+    <h1 id="foodquestion">Em muốn ăn món gì?</h1>
+
+    <div class="pick-grid food-selection">
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="Burgers, fries and fried chicken" />
+        <img src="food/burgers.jpeg" alt="Hamburger, khoai tây chiên và gà rán" />
+        <span class="name">Hamburger và gà rán</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="hotdog" />
+        <img src="food/banhulon.jpeg" alt="Anh bánh ú" />
+        <span class="name">ANH BÁNH Ú</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="Korean food" />
+        <img src="food/koreanfood.jpeg" alt="Đồ Hàn Quốc" />
+        <span class="name">Đồ Hàn quốc</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="pasta" />
+        <img src="food/pasta.jpeg" alt="Mì Ý" />
+        <span class="name">Mì ý</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="pizza" />
+        <img src="food/pizza.jpeg" alt="Pizza" />
+        <span class="name">Pizza</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="salad" />
+        <img src="food/salad.jpeg" alt="Salad" />
+        <span class="name">Salad</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="steak" />
+        <img src="food/steak.jpeg" alt="Bít tết" />
+        <span class="name">Bít tết</span>
+      </label>
+      <label class="pick food-item">
+        <input type="checkbox" name="food" value="sushi" />
+        <img src="food/sushi.jpeg" alt="Sushi" />
+        <span class="name">Sushi</span>
+      </label>
+    </div>
+
+    <p class="hint" id="hint" role="alert" hidden>Chọn ít nhất 1 mục nha 🥺</p>
+    <button class="button" data-go>Tiếp đi bụng bự</button>
+  </main>
+
+  <script src="js/snow.js"></script>
+  <script src="js/plan.js"></script>
+</body>
+
+</html>

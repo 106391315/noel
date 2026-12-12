@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123d2d" />
+  <title>Chọn tráng miệng 🍰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+
+<body>
+  <ul class="lights" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+  <main data-step="dessert" data-next="activities.html">
+    <h1 id="dessertquestion">Em muốn ăn món tráng miệng nào?</h1>
+
+    <div class="pick-grid dessert-selection">
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="boba" />
+        <img src="food/boba.jpeg" alt="Trà sữa" />
+        <span class="name">Trà sữa</span>
+      </label>
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="churro" />
+        <img src="food/churro.jpeg" alt="Bánh quy" />
+        <span class="name">Bánh quy</span>
+      </label>
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="che" />
+        <img src="food/che.jpeg" alt="Chè" />
+        <span class="name">Chè</span>
+      </label>
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="mochi" />
+        <img src="food/mochi.jpeg" alt="Mochi" />
+        <span class="name">Mochi</span>
+      </label>
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="randombun" />
+        <img src="food/randombun.jpeg" alt="Bánh ngọt" />
+        <span class="name">Bánh ngọt</span>
+      </label>
+      <label class="pick dessert-item">
+        <input type="checkbox" name="dessert" value="taiyaki" />
+        <img src="food/taiyaki.jpeg" alt="Kem" />
+        <span class="name">Kem</span>
+      </label>
+    </div>
+
+    <p class="hint" id="hint" role="alert" hidden>Chọn ít nhất 1 mục nha 🥺</p>
+    <button class="button" data-go>Tiếp đi bụng bự</button>
+  </main>
+
+  <script src="js/snow.js"></script>
+  <script src="js/plan.js"></script>
+</body>
+
+</html>

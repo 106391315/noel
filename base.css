@@ -1,0 +1,277 @@
+/* ===== Giáng sinh – shared base ===== */
+:root {
+  --pine: #123d2d;
+  --pine-deep: #0b2a1f;
+  --cream: #fff6e6;
+  --red: #d7263d;
+  --red-dark: #a51a2c;
+  --gold: #f6c453;
+  --blush: #ffd9d6;
+  --font: "Baloo 2", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--pine-deep); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 72px 16px 40px;
+  text-align: center;
+  font-family: var(--font);
+  color: var(--cream);
+  background: radial-gradient(ellipse at 50% 0%, #1d5a42 0%, var(--pine) 45%, var(--pine-deep) 100%) fixed;
+  overflow-x: hidden;
+}
+
+/* Dây đèn trên đầu trang */
+.lights {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 44px;
+  margin: 0; padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 60px 14px at 50% 0, transparent 60%, transparent 100%);
+  border-bottom: 0;
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  top: 6px; left: 0; right: 0;
+  height: 2px;
+  background: #0a1f17;
+  opacity: .9;
+}
+.lights li {
+  position: relative;
+  top: 6px;
+  width: 12px; height: 18px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c, var(--red));
+  box-shadow: 0 0 10px 2px var(--c, var(--red));
+  animation: twinkle 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.lights li::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: 3px;
+  width: 6px; height: 6px;
+  background: #0a1f17;
+  border-radius: 2px;
+}
+.lights li:nth-child(4n+1) { --c: #d7263d; --d: 0s; }
+.lights li:nth-child(4n+2) { --c: #f6c453; --d: .5s; }
+.lights li:nth-child(4n+3) { --c: #3ddc97; --d: 1s; }
+.lights li:nth-child(4n+4) { --c: #5cc8ff; --d: 1.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* Tuyết rơi (canvas do js/snow.js tạo) */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+main, .page { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; }
+
+h1, .question {
+  margin: 0 0 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-size: clamp(1.7rem, 6.5vw, 3.1rem);
+  color: var(--cream);
+  text-shadow: 0 2px 0 rgba(0,0,0,.25);
+  text-wrap: balance;
+}
+
+/* Nút */
+.button, .answerButton {
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 12px 26px;
+  margin: 10px;
+  min-height: 48px;           /* đủ lớn để chạm bằng ngón tay */
+  cursor: pointer;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--red-dark);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.button:hover, .answerButton:hover { background: #e63950; border-color: #e63950; }
+.button:active, .answerButton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+.button.secondary, .answerButton.secondary {
+  color: var(--cream);
+  background: transparent;
+  border-color: rgba(255,246,230,.55);
+  box-shadow: none;
+}
+.button:focus-visible, .answerButton:focus-visible,
+input:focus-visible + img {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Lưới chọn món (food / dessert / activities) */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px 14px;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  justify-items: center;
+}
+.pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.pick input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+.pick img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--cream);
+  background: var(--pine-deep);
+  margin-bottom: 6px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.pick:hover img { transform: scale(1.03); }
+.pick input:checked + img {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 22px 4px rgba(246,196,83,.6);
+}
+.pick input:checked ~ .name::after {
+  content: " ✔";
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights li { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+@media (max-width: 480px) {
+  body { padding-top: 64px; }
+  .button, .answerButton { width: min(100%, 320px); margin: 8px 0; }
+}
+
+/* =====================================================
+   v2 – hiệu ứng động
+   ===================================================== */
+
+/* Chuyển trang mượt (Chrome/Edge/Safari mới; trình duyệt cũ tự bỏ qua) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .3s ease both vt-out; }
+::view-transition-new(root) { animation: .5s cubic-bezier(.2, .9, .3, 1) both vt-in; }
+/* (không đặt tên cho dây đèn để tránh Chrome hủy hiệu ứng chuyển trang) */
+@keyframes vt-out { to   { opacity: 0; transform: translateY(-16px) scale(.98); } }
+@keyframes vt-in  { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+
+/* Cực quang: hai quầng sáng trôi chậm phía sau nội dung */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  width: 90vmax; height: 90vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+body::before {
+  top: -48vmax; left: -34vmax;
+  background: radial-gradient(circle, rgba(215, 38, 61, .26), transparent 62%);
+  animation: drift-a 16s ease-in-out infinite alternate;
+}
+body::after {
+  bottom: -52vmax; right: -38vmax;
+  background: radial-gradient(circle, rgba(246, 196, 83, .20), transparent 62%);
+  animation: drift-b 20s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate(22vmax, 14vmax) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-20vmax, -12vmax) scale(1.2); } }
+
+/* Canvas tuyết / pháo giấy / lấp lánh nằm trên cùng nhưng không chặn chạm */
+#snow { z-index: 15; }
+.lights { z-index: 20; }
+
+/* Tiêu đề hiện từng từ */
+.w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.7em) rotate(-5deg) scale(.85);
+  animation: word-in .7s cubic-bezier(.2, 1.5, .4, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+@keyframes word-in { to { opacity: 1; transform: none; } }
+
+/* Biểu tượng nổi lên chậm phía sau */
+.floaters { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.floaters span {
+  position: absolute;
+  top: 0;
+  left: var(--x, 50%);
+  font-size: var(--s, 24px);
+  opacity: .32;
+  will-change: transform;
+  animation: rise var(--t, 16s) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+@keyframes rise {
+  from { transform: translate3d(0, 108vh, 0) rotate(-12deg); }
+  50%  { transform: translate3d(22px, 50vh, 0) rotate(14deg); }
+  to   { transform: translate3d(-10px, -14vh, 0) rotate(-8deg); }
+}
+
+/* Ảnh trong lưới chọn: xuất hiện lần lượt + nảy khi chọn */
+.pick { animation: pick-in .55s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
+@keyframes pick-in { from { opacity: 0; transform: translateY(26px) scale(.8); } }
+.pick img.pop { animation: pick-pop .5s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pick-pop { 0% { transform: scale(.88); } 55% { transform: scale(1.1) rotate(-2deg); } 100% { transform: scale(1); } }
+
+.hint {
+  min-height: 1.6em;
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.hint[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+  .w { opacity: 1; transform: none; animation: none; }
+  .pick, .pick img.pop { animation: none; }
+  .floaters { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

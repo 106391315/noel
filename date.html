@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123d2d" />
+  <title>Chọn ngày 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/date.css" />
+</head>
+
+<body>
+  <ul class="lights" aria-hidden="true">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+  <main data-step="date">
+    <h1 title="choose a date">Em rảnh vào hôm nào ...</h1>
+    <form class="form-group" action="food.html" method="get">
+      <label for="date">Ngày nào: (chọn 1 ngày nhé)</label>
+      <div class="quick" id="quick" hidden>
+        <button class="chip" type="button" data-md="12-25">🎄 Đêm 25/12</button>
+        <button class="chip" type="button" data-md="12-25">🎅 Ngày 25/12</button>
+      </div>
+      <input id="date" name="date" type="date" required />
+      <button class="button" type="submit">Tiếp</button>
+    </form>
+  </main>
+
+  <script src="js/snow.js"></script>
+  <script src="js/plan.js"></script>
+  <script>
+    (function () {
+      var input = document.getElementById("date");
+      var quick = document.getElementById("quick");
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      var now = new Date();
+      var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      input.min = today; // không cho chọn ngày đã qua
+
+      // Năm của Giáng sinh sắp tới (nếu đã qua 25/12 thì sang năm sau)
+      var year = now.getFullYear();
+      if (today > year + "-12-25") year++;
+      var chips = quick.querySelectorAll(".chip");
+      var shown = 0;
+      chips.forEach(function (chip) {
+        var value = year + "-" + chip.getAttribute("data-md");
+        if (value < today) { chip.hidden = true; return; }
+        shown++;
+        chip.addEventListener("click", function () {
+          input.value = value;
+          chips.forEach(function (c) { c.classList.remove("on"); });
+          chip.classList.add("on");
+        });
+      });
+      if (shown) quick.hidden = false;
+    })();
+  </script>
+</body>
+
+</html>

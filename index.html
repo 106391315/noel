@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123d2d" />
+  <title>Giáng sinh cùng anh nhé 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/christmas.css" />
+</head>
+
+<body>
+  <ul class="lights" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+  <main>
+    <h1 id="valentineQuestion">Em đi chơi Giáng sinh với anh nhé? 🎄</h1>
+
+    <div class="answers">
+      <button class="answerButton yes" id="yesButton" onclick="location.href='thankyou.html'">Có</button>
+      <button class="answerButton secondary" id="noButton">Không</button>
+    </div>
+
+    <div class="hero" id="hero">
+      <div class="frame" id="frame">
+        <video id="catVideo" autoplay muted loop playsinline preload="auto" poster="cat_poster.jpg"
+          aria-label="Mấy bé mèo mặc áo Giáng sinh đang nhảy">
+          <source src="cat.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/snow.js"></script>
+  <script>
+    // Nếu video không chạy được thì dùng lại ảnh GIF gốc
+    (function () {
+      var video = document.getElementById("catVideo");
+      var src = video.querySelector("source");
+      src.addEventListener("error", function () {
+        var img = new Image();
+        img.src = "cat.gif";
+        img.alt = "Mấy bé mèo mặc áo Giáng sinh đang nhảy";
+        video.replaceWith(img);
+      });
+      // Một số máy (vd. iPhone bật Low Power Mode) chặn autoplay: thử phát lại khi chạm lần đầu
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {
+        document.addEventListener("touchstart", function () { video.play(); }, { once: true, passive: true });
+      });
+    })();
+
+    // Bấm "Không" thì nút "Có" to dần (có giới hạn để không tràn màn hình điện thoại)
+    (function () {
+      var yes = document.getElementById("yesButton");
+      var no = document.getElementById("noButton");
+      var frame = document.getElementById("frame");
+      var lines = [
+        "Không",
+        "Em chắc chưa? 🥺",
+        "Nghĩ lại đi mà…",
+        "Anh mua trà sữa cho nè 🧋",
+        "Noel mà ở một mình lạnh lắm 🥶",
+        "Cho anh một cơ hội đi 🎅",
+        "Bấm Có đi mà!!"
+      ];
+      var clicks = 0;
+      no.addEventListener("click", function () {
+        clicks++;
+        yes.style.fontSize = Math.min(18 + clicks * 9, 54) + "px";
+        yes.style.padding = Math.min(12 + clicks * 3, 30) + "px " + Math.min(26 + clicks * 6, 60) + "px";
+        if (clicks >= 6) yes.style.width = "100%";
+        no.textContent = lines[Math.min(clicks, lines.length - 1)];
+        if (no.animate) {
+          no.animate([{ transform: "translateX(0)" }, { transform: "translateX(-10px) rotate(-3deg)" },
+                      { transform: "translateX(10px) rotate(3deg)" }, { transform: "translateX(-6px)" },
+                      { transform: "translateX(0)" }], { duration: 380 });
+          yes.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 320 });
+          frame.animate([{ transform: "scale(1)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }], { duration: 400 });
+        }
+        if (window.Fx) {
+          var r = no.getBoundingClientRect();
+          Fx.sparkle(r.left + r.width / 2, r.top + r.height / 2, 10);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
